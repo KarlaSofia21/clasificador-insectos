@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clasificador de Insectos</title>
+</head>
+<body>
+
+    <h1>Clasificador de Insectos</h1>
+
+    <form method="POST">
+
+        <label>Longitud del Abdomen:</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="abdomen"
+            required>
+
+        <br><br>
+
+        <label>Longitud de las Antenas:</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="antena"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Enviar
+        </button>
+
+    </form>
+
+    {% if resultado %}
+        <h2>
+            El insecto es una {{ resultado }}
+        </h2>
+    {% endif %}
+
+</body>
+</html>

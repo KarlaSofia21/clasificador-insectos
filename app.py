@@ -1,27 +1,30 @@
-from flask import Flask, request, jsonify
+from flask import Flask, render_template, request
 import joblib
 
 app = Flask(__name__)
 
 modelo = joblib.load('modelo_insectos.pkl')
 
-@app.route('/')
+
+@app.route('/', methods=['GET', 'POST'])
 def home():
-    return "Clasificador de Insectos funcionando"
 
-@app.route('/predict', methods=['POST'])
-def predict():
+    resultado = None
 
-    datos = request.json
+    if request.method == 'POST':
 
-    abdomen = float(datos['abdomen'])
-    antena = float(datos['antena'])
+        abdomen = float(request.form['abdomen'])
+        antena = float(request.form['antena'])
 
-    prediccion = modelo.predict([[abdomen, antena]])
+        prediccion = modelo.predict([[abdomen, antena]])
 
-    return jsonify({
-        "insecto": prediccion[0]
-    })
+        resultado = prediccion[0]
+
+    return render_template(
+        'formulario.html',
+        resultado=resultado
+    )
+
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=8080, debug=True)
+  app.run(host='127.0.0.1', port=8080, debug=True)
